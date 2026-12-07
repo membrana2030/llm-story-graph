@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Tests (no network, no API key)
+        run: pytest -v
+      - name: Rebuild the example from recorded model responses
+        if: hashFiles('examples/lighthouse.cache/*.json') != ''
+        run: |
+          storygraph build examples/lighthouse.txt --max-chars 0 --replay \
+            --cache examples/lighthouse.cache --gold examples/lighthouse.gold.json --out out
+          { echo '### Example eval (replayed Claude responses)'; cat out/eval.md; } >> "$GITHUB_STEP_SUMMARY"

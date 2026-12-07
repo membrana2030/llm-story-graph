@@ -1,0 +1,55 @@
+{
+  "_comment": "Hand-labeled facts for lighthouse.txt, one passage per paragraph (0-5). 'from' is the passage where a fact first holds; 'to' is the passage where it stops holding (null = still true at the end). Optional items are neither required nor penalized.",
+  "entities": [
+    {"name": "Mira Halloway", "aliases": ["Mira"], "type": "character"},
+    {"name": "Tobias Reed", "aliases": ["Tobias", "uncle"], "type": "character"},
+    {"name": "Jonah", "aliases": ["Jonah Halloway"], "type": "character"},
+    {"name": "Elias Varga", "aliases": ["Elias"], "type": "character"},
+    {"name": "Henrietta Calder", "aliases": ["Henrietta"], "type": "character"},
+    {"name": "Harrow", "aliases": ["Harrow village"], "type": "place"},
+    {"name": "Harrow lighthouse", "aliases": ["lighthouse", "the lighthouse", "Harrow Lighthouse"], "type": "place"},
+    {"name": "Port Sable", "aliases": [], "type": "place"},
+    {"name": "Calder Shipping Company", "aliases": ["Calder Shipping", "the company"], "type": "organization"},
+    {"name": "leather logbook", "aliases": ["logbook", "the logbook", "Logbook"], "type": "object"}
+  ],
+  "optional_entities": [
+    "harbour inn", "harbor inn", "Harrow harbour", "harbour", "northern cape", "lens", "great lens",
+    "lamp room", "spare room", "gallery", "hospital", "Port Sable hospital", "Calder ships"
+  ],
+  "relations": [
+    {"source": "Mira Halloway", "relation": "lives_in", "target": "Harrow", "from": 0, "to": null},
+    {"source": "Mira Halloway", "relation": "works_at", "target": "Harrow lighthouse", "from": 0, "to": null},
+    {"source": "Tobias Reed", "relation": "works_at", "target": "Harrow lighthouse", "from": 0, "to": 3},
+    {"source": "Tobias Reed", "relation": "family_of", "target": "Mira Halloway", "from": 0, "to": null},
+    {"source": "Tobias Reed", "relation": "owns", "target": "leather logbook", "from": 0, "to": 3},
+    {"source": "Harrow lighthouse", "relation": "located_in", "target": "Harrow", "from": 0, "to": null},
+    {"source": "Jonah", "relation": "family_of", "target": "Mira Halloway", "from": 1, "to": null},
+    {"source": "Jonah", "relation": "lives_in", "target": "Port Sable", "from": 1, "to": 4},
+    {"source": "Jonah", "relation": "works_for", "target": "Calder Shipping Company", "from": 1, "to": 4},
+    {"source": "Jonah", "relation": "colleague_of", "target": "Elias Varga", "from": 1, "to": null},
+    {"source": "Mira Halloway", "relation": "friend_of", "target": "Elias Varga", "from": 2, "to": null},
+    {"source": "Mira Halloway", "relation": "owns", "target": "leather logbook", "from": 3, "to": null},
+    {"source": "Tobias Reed", "relation": "lives_in", "target": "Port Sable", "from": 3, "to": null},
+    {"source": "Henrietta Calder", "relation": "owns", "target": "Calder Shipping Company", "from": 4, "to": null},
+    {"source": "Jonah", "relation": "lives_in", "target": "Harrow", "from": 4, "to": null},
+    {"source": "Elias Varga", "relation": "works_at", "target": "Harrow lighthouse", "from": 5, "to": null}
+  ],
+  "optional_relations": [
+    {"source": "Tobias Reed", "relation": "lives_in", "target": "Harrow"},
+    {"source": "Elias Varga", "relation": "works_for", "target": "Calder Shipping Company"},
+    {"source": "Elias Varga", "relation": "visits", "target": "Harrow"},
+    {"source": "Elias Varga", "relation": "lives_in", "target": "Harrow"},
+    {"source": "Elias Varga", "relation": "knows", "target": "Mira Halloway"},
+    {"source": "Jonah", "relation": "knows", "target": "Elias Varga"},
+    {"source": "Jonah", "relation": "visits", "target": "Harrow"},
+    {"source": "Calder Shipping Company", "relation": "located_in", "target": "Port Sable"},
+    {"source": "Jonah", "relation": "family_of", "target": "Tobias Reed"},
+    {"source": "Jonah", "relation": "knows", "target": "Henrietta Calder"},
+    {"source": "Jonah", "relation": "colleague_of", "target": "Henrietta Calder"},
+    {"source": "Henrietta Calder", "relation": "works_for", "target": "Calder Shipping Company"},
+    {"source": "Mira Halloway", "relation": "family_of", "target": "Jonah"},
+    {"source": "Elias Varga", "relation": "colleague_of", "target": "Mira Halloway"},
+    {"source": "Tobias Reed", "relation": "knows", "target": "Elias Varga"},
+    {"source": "Elias Varga", "relation": "friend_of", "target": "Jonah"}
+  ]
+}
